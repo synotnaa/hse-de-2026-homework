@@ -1,0 +1,121 @@
+run_id=hw2_first batch_id=batch_001 dag_state=success
+apply_batch success
+build_models success
+check_quality success
+stage_batch success
+
+[stage_batch]
+[2026-12-10T14:36:10.805+0000] {subprocess.py:106} INFO - batch_001 2024-01-01 .. 2024-01-03 sha256=7c85bb63550cf63eb2e61fac99f858ad374424aecd954aa1337dfd0c26d4e189 сохранил в stg
+[2026-12-10T14:36:10.821+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[build_models]
+[2026-12-10T14:36:19.442+0000] {subprocess.py:106} INFO - 14:36:19  1 of 2 START sql view model ods.weather_daily_values ........................... [RUN]
+[2026-12-10T14:36:19.611+0000] {subprocess.py:106} INFO - 14:36:19  1 of 2 OK created sql view model ods.weather_daily_values ...................... [CREATE VIEW in 0.17s]
+[2026-12-10T14:36:19.614+0000] {subprocess.py:106} INFO - 14:36:19  2 of 2 START sql view model ods.weather_daily_typed ............................ [RUN]
+[2026-12-10T14:36:19.681+0000] {subprocess.py:106} INFO - 14:36:19  2 of 2 OK created sql view model ods.weather_daily_typed ....................... [CREATE VIEW in 0.07s]
+[2026-12-10T14:36:19.713+0000] {subprocess.py:106} INFO - 14:36:19  Completed successfully
+[2026-12-10T14:36:20.454+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[check_quality]
+[2026-12-10T14:36:23.843+0000] {subprocess.py:106} INFO - batch_001 arrays_match_period нарушений=0
+[2026-12-10T14:36:23.844+0000] {subprocess.py:106} INFO - batch_001 source_units нарушений=0
+[2026-12-10T14:36:23.844+0000] {subprocess.py:106} INFO - batch_001 unique_day нарушений=0
+[2026-12-10T14:36:23.844+0000] {subprocess.py:106} INFO - batch_001 required_fields нарушений=0
+[2026-12-10T14:36:23.844+0000] {subprocess.py:106} INFO - batch_001 weather_range нарушений=0
+[2026-12-10T14:36:23.845+0000] {subprocess.py:106} INFO - batch_001 period_coverage нарушений=0
+[2026-12-10T14:36:23.857+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[apply_batch]
+[2026-12-10T14:36:26.788+0000] {subprocess.py:106} INFO - batch_001 новых=3 исправленных=0 без изменений=0 старых пропущено=0
+[2026-12-10T14:36:26.809+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+run_id=hw2_increment batch_id=batch_002 dag_state=success
+apply_batch success
+build_models success
+check_quality success
+stage_batch success
+
+[stage_batch]
+[2026-12-10T14:36:43.333+0000] {subprocess.py:106} INFO - batch_002 2024-01-02 .. 2024-01-05 sha256=9fa5c8f49bad6941585a55f475daf04c9a6f7267c2f2ec9e11c1afc3a4ab4c22 сохранил в stg
+[2026-12-10T14:36:43.345+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[build_models]
+[2026-12-10T14:36:49.790+0000] {subprocess.py:106} INFO - 14:36:49  1 of 2 START sql view model ods.weather_daily_values ........................... [RUN]
+[2026-12-10T14:36:50.025+0000] {subprocess.py:106} INFO - 14:36:50  1 of 2 OK created sql view model ods.weather_daily_values ...................... [CREATE VIEW in 0.23s]
+[2026-12-10T14:36:50.030+0000] {subprocess.py:106} INFO - 14:36:50  2 of 2 START sql view model ods.weather_daily_typed ............................ [RUN]
+[2026-12-10T14:36:50.105+0000] {subprocess.py:106} INFO - 14:36:50  2 of 2 OK created sql view model ods.weather_daily_typed ....................... [CREATE VIEW in 0.07s]
+[2026-12-10T14:36:50.134+0000] {subprocess.py:106} INFO - 14:36:50  Completed successfully
+[2026-12-10T14:36:50.763+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[check_quality]
+[2026-12-10T14:36:53.569+0000] {subprocess.py:106} INFO - batch_002 arrays_match_period нарушений=0
+[2026-12-10T14:36:53.570+0000] {subprocess.py:106} INFO - batch_002 source_units нарушений=0
+[2026-12-10T14:36:53.570+0000] {subprocess.py:106} INFO - batch_002 unique_day нарушений=0
+[2026-12-10T14:36:53.571+0000] {subprocess.py:106} INFO - batch_002 required_fields нарушений=0
+[2026-12-10T14:36:53.571+0000] {subprocess.py:106} INFO - batch_002 weather_range нарушений=0
+[2026-12-10T14:36:53.571+0000] {subprocess.py:106} INFO - batch_002 period_coverage нарушений=0
+[2026-12-10T14:36:53.587+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[apply_batch]
+[2026-12-10T14:36:56.532+0000] {subprocess.py:106} INFO - batch_002 новых=2 исправленных=1 без изменений=1 старых пропущено=0
+[2026-12-10T14:36:56.553+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+run_id=hw2_repeat batch_id=batch_002 dag_state=success
+apply_batch success
+build_models success
+check_quality success
+stage_batch success
+
+[stage_batch]
+[2026-12-10T14:37:13.238+0000] {subprocess.py:106} INFO - batch_002 2024-01-02 .. 2024-01-05 sha256=9fa5c8f49bad6941585a55f475daf04c9a6f7267c2f2ec9e11c1afc3a4ab4c22 такой файл уже есть в stg
+[2026-12-10T14:37:13.254+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[build_models]
+[2026-12-10T14:37:20.307+0000] {subprocess.py:106} INFO - 14:37:20  1 of 2 START sql view model ods.weather_daily_values ........................... [RUN]
+[2026-12-10T14:37:20.527+0000] {subprocess.py:106} INFO - 14:37:20  1 of 2 OK created sql view model ods.weather_daily_values ...................... [CREATE VIEW in 0.22s]
+[2026-12-10T14:37:20.531+0000] {subprocess.py:106} INFO - 14:37:20  2 of 2 START sql view model ods.weather_daily_typed ............................ [RUN]
+[2026-12-10T14:37:20.600+0000] {subprocess.py:106} INFO - 14:37:20  2 of 2 OK created sql view model ods.weather_daily_typed ....................... [CREATE VIEW in 0.07s]
+[2026-12-10T14:37:20.626+0000] {subprocess.py:106} INFO - 14:37:20  Completed successfully
+[2026-12-10T14:37:21.198+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[check_quality]
+[2026-12-10T14:37:24.148+0000] {subprocess.py:106} INFO - batch_002 arrays_match_period нарушений=0
+[2026-12-10T14:37:24.148+0000] {subprocess.py:106} INFO - batch_002 source_units нарушений=0
+[2026-12-10T14:37:24.149+0000] {subprocess.py:106} INFO - batch_002 unique_day нарушений=0
+[2026-12-10T14:37:24.149+0000] {subprocess.py:106} INFO - batch_002 required_fields нарушений=0
+[2026-12-10T14:37:24.149+0000] {subprocess.py:106} INFO - batch_002 weather_range нарушений=0
+[2026-12-10T14:37:24.149+0000] {subprocess.py:106} INFO - batch_002 period_coverage нарушений=0
+[2026-12-10T14:37:24.162+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[apply_batch]
+[2026-12-10T14:37:26.587+0000] {subprocess.py:106} INFO - batch_002 уже применён, изменений нет
+[2026-12-10T14:37:26.599+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+run_id=hw2_bad_data batch_id=batch_bad dag_state=failed
+apply_batch upstream_failed
+build_models success
+check_quality failed
+stage_batch success
+
+[stage_batch]
+[2026-12-10T14:37:43.427+0000] {subprocess.py:106} INFO - batch_bad 2024-01-04 .. 2024-01-05 sha256=894ef6731b433452f3198c7592fd6a656e5759c4c217a4a0880fbcb78abcdbd4 сохранил в stg
+[2026-12-10T14:37:43.444+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[build_models]
+[2026-12-10T14:37:50.536+0000] {subprocess.py:106} INFO - 14:37:50  1 of 2 START sql view model ods.weather_daily_values ........................... [RUN]
+[2026-12-10T14:37:50.705+0000] {subprocess.py:106} INFO - 14:37:50  1 of 2 OK created sql view model ods.weather_daily_values ...................... [CREATE VIEW in 0.17s]
+[2026-12-10T14:37:50.709+0000] {subprocess.py:106} INFO - 14:37:50  2 of 2 START sql view model ods.weather_daily_typed ............................ [RUN]
+[2026-12-10T14:37:50.763+0000] {subprocess.py:106} INFO - 14:37:50  2 of 2 OK created sql view model ods.weather_daily_typed ....................... [CREATE VIEW in 0.05s]
+[2026-12-10T14:37:50.783+0000] {subprocess.py:106} INFO - 14:37:50  Completed successfully
+[2026-12-10T14:37:51.528+0000] {subprocess.py:110} INFO - Command exited with return code 0
+
+[check_quality]
+[2026-12-10T14:37:54.584+0000] {subprocess.py:106} INFO - batch_bad arrays_match_period нарушений=0
+[2026-12-10T14:37:54.585+0000] {subprocess.py:106} INFO - batch_bad source_units нарушений=0
+[2026-12-10T14:37:54.585+0000] {subprocess.py:106} INFO - batch_bad unique_day нарушений=1
+[2026-12-10T14:37:54.586+0000] {subprocess.py:106} INFO - batch_bad required_fields нарушений=0
+[2026-12-10T14:37:54.586+0000] {subprocess.py:106} INFO - batch_bad weather_range нарушений=1
+[2026-12-10T14:37:54.586+0000] {subprocess.py:106} INFO - batch_bad period_coverage нарушений=1
+[2026-12-10T14:37:54.601+0000] {subprocess.py:106} INFO -     raise ValueError(f"пакет {batch_id} не прошёл проверки ({', '.join(failed)})")
+[2026-12-10T14:37:54.601+0000] {subprocess.py:106} INFO - ValueError: пакет batch_bad не прошёл проверки (unique_day, weather_range, period_coverage)
+[2026-12-10T14:37:54.619+0000] {subprocess.py:110} INFO - Command exited with return code 1

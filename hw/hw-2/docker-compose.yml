@@ -1,0 +1,107 @@
+name: hw-2-weather
+
+x-airflow: &airflow
+  image: hw-2-weather-airflow:2.11.0
+  build: .
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:?заполни .env по примеру}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN_CMD: >-
+      python -c "import os; from urllib.parse import quote;
+      print('postgresql+psycopg2://airflow:' + quote(os.environ['AIRFLOW_DB_PASSWORD'], safe='') + '@airflow-db/airflow', end='')"
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET:?заполни .env по примеру}
+    PGHOST: warehouse
+    PGPORT: "5432"
+    PGUSER: ${WAREHOUSE_USER:?заполни .env по примеру}
+    PGPASSWORD: ${WAREHOUSE_PASSWORD:?заполни .env по примеру}
+    PGDATABASE: ${WAREHOUSE_DB:?заполни .env по примеру}
+    PGCONNECT_TIMEOUT: "5"
+    DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    DBT_TARGET_PATH: /tmp/weather-dbt-target
+    DBT_LOG_PATH: /tmp/weather-dbt-logs
+    DBT_WRITE_JSON: "false"
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - ./src:/app/src:ro
+    - ./sql:/app/sql:ro
+    - ./dbt:/app/dbt:ro
+    - ./sample_data:/app/sample_data:ro
+    - airflow_logs:/opt/airflow/logs
+
+x-ready: &ready
+  airflow-init:
+    condition: service_completed_successfully
+  warehouse:
+    condition: service_healthy
+
+x-postgres: &postgres
+  image: postgres:16
+  healthcheck:
+    test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+    interval: 5s
+    timeout: 5s
+    retries: 20
+
+services:
+  warehouse:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: ${WAREHOUSE_USER:?заполни .env по примеру}
+      POSTGRES_PASSWORD: ${WAREHOUSE_PASSWORD:?заполни .env по примеру}
+      POSTGRES_DB: ${WAREHOUSE_DB:?заполни .env по примеру}
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+  airflow-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:?заполни .env по примеру}
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_metadata:/var/lib/postgresql/data
+
+  airflow-init:
+    <<: *airflow
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:?заполни .env по примеру}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?заполни .env по примеру}
+    command: [version]
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+
+  airflow-webserver:
+    <<: *airflow
+    command: [webserver]
+    depends_on: *ready
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-18082}:8080"
+    healthcheck:
+      test: [CMD, curl, --fail, http://localhost:8080/health]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  airflow-scheduler:
+    <<: *airflow
+    command: [scheduler]
+    depends_on: *ready
+    healthcheck:
+      test: [CMD, curl, --fail, http://localhost:8974/health]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  warehouse_data:
+  airflow_metadata:
+  airflow_logs:

@@ -1,0 +1,5 @@
+dbt-core==1.9.8
+dbt-postgres==1.9.1
+dbt-adapters==1.16.3
+dbt-common==1.27.1
+psycopg2-binary==2.9.10
