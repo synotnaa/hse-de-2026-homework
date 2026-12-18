@@ -1,0 +1,14 @@
+select count(*), min(low), max(high), avg(high-low) from mart_day
+SQL   5 | −27,7 °C | −10,8 °C | 5,7 °C
+Dash  5 | −27,7 °C | −10,8 °C | 5,7 °C
+Всё совпало | Строк в таблице 5 | Точек на графике 10
+
+select count(*), min(low), max(high), avg(high-low) from mart_day where high <= -20
+SQL   2 | −27,7 °C | −21,9 °C | 4,7 °C
+Dash  2 | −27,7 °C | −21,9 °C | 4,7 °C
+Всё совпало | Строк в таблице 2 | Точек на графике 4
+
+select count(*), min(low), max(high), avg(high-low) from mart_day where high > -20
+SQL   3 | −26,1 °C | −10,8 °C | 6,3 °C
+Dash  3 | −26,1 °C | −10,8 °C | 6,3 °C
+Всё совпало | Строк в таблице 3 | Точек на графике 6

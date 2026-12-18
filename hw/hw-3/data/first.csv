@@ -1,0 +1,4 @@
+city,weather_date,temp_max_c,temp_min_c,precipitation_mm,source_batch_id
+Москва,2024-01-01,-10.8,-16.6,0.00,batch_001
+Москва,2024-01-02,-16.4,-22.8,0.00,batch_001
+Москва,2024-01-03,-22.6,-26.3,0.00,batch_001

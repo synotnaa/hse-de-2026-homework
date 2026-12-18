@@ -1,0 +1,20 @@
+select day, low, high, spread from mart_day where city = ? and cold = ? order by day
+Москва | 1
+
+Строк в таблице 5
+Только первичный ключ
+SEARCH mart_day USING INDEX sqlite_autoindex_mart_day_1 (city=?)
+Шагов SQLite 57 | Строк в ответе 2
+С индексом by_cold
+SEARCH mart_day USING COVERING INDEX by_cold (city=? AND cold=?)
+Шагов SQLite 39 | Строк в ответе 2
+Все строки и порядок совпали
+
+Строк в таблице 50000
+Только первичный ключ
+SEARCH mart_day USING INDEX sqlite_autoindex_mart_day_1 (city=?)
+Шагов SQLite 410016 | Строк в ответе 20000
+С индексом by_cold
+SEARCH mart_day USING COVERING INDEX by_cold (city=? AND cold=?)
+Шагов SQLite 200019 | Строк в ответе 20000
+Все строки и порядок совпали
